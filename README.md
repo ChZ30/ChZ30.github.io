@@ -19,14 +19,6 @@ npm run dev        # opens a live preview, usually at http://localhost:5173
 npm run build      # checks the TypeScript and builds the site into dist/
 ```
 
-## Put it online (GitHub Pages)
-
-1. Create a new GitHub repository named `ChZ30.github.io` (that exact name gives the address `https://chz30.github.io/`), and push this folder to it.
-2. On GitHub open **Settings > Pages**, and under **Build and deployment** set **Source** to **GitHub Actions**.
-3. Push to `main`. The workflow in `.github/workflows/deploy.yml` builds the site and publishes it. Watch the **Actions** tab; the first run takes about a minute.
-
-A repository with any other name also works, at `https://chz30.github.io/<repository-name>/`.
-
 ## How it is built
 
 | File | What it does |
