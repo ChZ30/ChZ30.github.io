@@ -52,7 +52,7 @@ export const projects: Project[] = [
     tags: ['Swift', 'Vapor', 'Leaf', 'MySQL', 'Docker', 'GitHub Actions'],
     links: [
       { label: 'Live demo', href: 'https://swiftpos-y3mx.onrender.com/' },
-      { label: 'Source code', href: 'https://github.com/ChZ30/swift' },
+      { label: 'Source code', href: 'https://github.com/ChZ30/SwiftPOS' },
     ],
     note: 'The demo runs on a free host, so the first load can take about a minute to wake up.',
     shots: [
