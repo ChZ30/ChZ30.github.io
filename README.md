@@ -2,13 +2,6 @@
 
 My personal portfolio site. Written in **TypeScript** with **Vite** (no framework) and hosted free on **GitHub Pages**.
 
-## Edit the content
-
-All the text, links and projects live in one file: `src/data.ts`. Change it, save, and the site updates.
-
-- Add a screenshot to a project: put the image in `public/images/`, then add it to that project's `shots` list in `src/data.ts`.
-- Add my resume: save the PDF as `public/Chester_Peregrino_Resume.pdf`. The "Download resume" button stays hidden until that file exists.
-
 ## Run it on your computer (or in a Codespace)
 
 Needs Node.js 20.19 or newer (Codespaces already has it).
