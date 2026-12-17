@@ -4,36 +4,50 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Chester Andre Peregrino | Software developer (OJT)</title>
-    <meta
-      name="description"
-      content="Computer Engineering student who builds and deploys web applications end to end. Projects: SwiftPOS, The Twelve Olympians, Ascend and Zenith, SAGE."
-    />
+    <meta name="description" content="Computer Engineering student open to OJT in web or software development. Projects: SwiftPOS, The Twelve Olympians, Ascend and Zenith, SAGE." />
     <meta name="theme-color" content="#0b8f84" />
   </head>
   <body>
     <a class="skip" href="#projects">Skip to projects</a>
-
     <header class="site-header">
       <a class="logo" href="#top" aria-label="Back to the top">CP</a>
-      <nav aria-label="Main">
+      <nav id="nav" aria-label="Main">
+        <a href="#about">About</a>
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
         <a href="#contact">Contact</a>
       </nav>
+      <div class="tools">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch between light and dark">◐</button>
+        <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="nav">☰</button>
+      </div>
     </header>
 
     <main id="top">
       <section class="hero">
-        <p class="eyebrow">Computer Engineering student · Antipolo City, Philippines</p>
-        <h1>Chester Andre Peregrino</h1>
-        <p class="lead">
-          I build and deploy web applications end to end, from the database to the live site. I am looking for an IT or
-          software development internship where I can contribute reliably and keep learning.
-        </p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#projects">See my projects</a>
-          <a class="btn" id="resume-link" href="#" download>Download resume</a>
-          <a class="btn" id="github-link" href="#" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <div>
+          <p class="badge"><span class="dot"></span>Open to OJT opportunities</p>
+          <h1>Chester Andre Peregrino</h1>
+          <p class="role">Computer Engineering student · Antipolo City</p>
+          <p class="lead">I build and deploy web applications end to end, from the database to the live site. I am looking for an IT or software development internship where I can contribute reliably and keep learning.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#projects">See my projects</a>
+            <a class="btn" id="resume-link" href="#" download>Download resume</a>
+            <a class="btn" id="github-link" href="#" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+        <aside class="card glance-card" aria-label="At a glance">
+          <div id="avatar" class="avatar" aria-hidden="true"></div>
+          <ul id="glance" class="glance"></ul>
+        </aside>
+      </section>
+
+      <section id="about" class="section reveal" aria-labelledby="about-title">
+        <h2 id="about-title">About</h2>
+        <div class="about">
+          <p>I like building things people can actually use. So far that is a point-of-sale system for small shops, a website on the Greek gods, the frontend of a real estate admin dashboard, and the interface of a class scheduling system for our thesis.</p>
+          <p>I like to understand how something works before I change it, and I check my work with tests. I build with AI tools, and I read, run and test what they write. I am still learning, and I want to keep learning on real projects.</p>
         </div>
       </section>
 
@@ -44,34 +58,49 @@
 
       <section id="skills" class="section" aria-labelledby="skills-title">
         <h2 id="skills-title">Skills</h2>
+        <div class="tabs" role="tablist" aria-label="Skill areas">
+          <button class="tab is-on" role="tab" aria-selected="true" data-tab="software" type="button">Software</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="systems" type="button">Systems and networking</button>
+        </div>
         <div id="skills-list" class="skills"></div>
       </section>
 
-      <section class="section" aria-labelledby="edu-title">
+      <section id="education" class="section" aria-labelledby="edu-title">
         <h2 id="edu-title">Education</h2>
-        <p class="edu">
-          <strong>BS in Computer Engineering</strong>, University of Rizal System, Antipolo Campus. Expected graduation
-          June 2027.
-        </p>
-        <p class="muted">
-          Coursework: Operating Systems, Computer Networks and Security, Web Application Development, Software Design.
-        </p>
+        <ol id="timeline" class="timeline"></ol>
       </section>
 
-      <section id="contact" class="section contact" aria-labelledby="contact-title">
+      <section id="contact" class="section contact reveal" aria-labelledby="contact-title">
         <h2 id="contact-title">Contact</h2>
-        <p>The quickest way to reach me is by email.</p>
-        <p class="email-row">
-          <a id="email-link" href="#">Email</a>
-          <button id="copy-email" class="btn" type="button">Copy email</button>
-        </p>
+        <p>Hiring OJT interns? I would like to hear from you.</p>
+        <p class="email-row"><a id="email-link" href="#">Email</a><button id="copy-email" class="btn" type="button">Copy email</button></p>
+        <form id="contact-form" class="card form">
+          <label>Your name<input name="name" required autocomplete="name" /></label>
+          <label>Your email<input name="email" type="email" required autocomplete="email" /></label>
+          <label class="wide">Message<textarea name="message" rows="4" required></textarea></label>
+          <button class="btn btn-primary" type="submit">Write the email</button>
+          <p class="note wide">This opens your email app with the message filled in, so nothing is stored on this site.</p>
+        </form>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <p>© <span id="year"></span> Chester Andre Peregrino. Built with TypeScript and Vite, hosted on GitHub Pages.</p>
-    </footer>
+    <dialog id="project-dialog" aria-labelledby="pd-title">
+      <button id="pd-close" class="icon-btn dialog-close" type="button" aria-label="Close">✕</button>
+      <p class="eyebrow" id="pd-kind"></p>
+      <h3 id="pd-title"></h3>
+      <p id="pd-summary"></p>
+      <h4>My role</h4>
+      <p id="pd-role"></p>
+      <h4>Highlights</h4>
+      <ul id="pd-highlights" class="highlights"></ul>
+      <div id="pd-shots" class="shots"></div>
+      <ul id="pd-tags" class="tags"></ul>
+      <div id="pd-links" class="actions"></div>
+    </dialog>
 
+    <footer class="site-footer">
+      <p>© <span id="year"></span> Chester Andre Peregrino · Built with TypeScript and Vite, hosted on GitHub Pages.</p>
+    </footer>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

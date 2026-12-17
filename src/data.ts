@@ -16,6 +16,7 @@ export interface Shot {
 export interface Project {
   title: string;
   kind: string; // a short label shown above the title
+  role: string; // what I did, shown in the details panel
   summary: string;
   highlights: string[];
   tags: string[];
@@ -26,21 +27,38 @@ export interface Project {
 }
 
 export interface SkillGroup {
+  tab: 'software' | 'systems';
   name: string;
   items: string[];
 }
 
 export const profile = {
   name: 'Chester Andre Peregrino',
+  initials: 'CP',
   email: 'chesterperegrino@gmail.com',
   github: 'https://github.com/ChZ30',
   resume: './Chester_Peregrino_Resume.pdf',
+  photo: './images/profile.jpg', // optional: add public/images/profile.jpg to show your photo
+  location: 'Antipolo City, Philippines',
+  // Shown in the "At a glance" card, because recruiters ask about this first.
+  glance: [
+    ['Studying', 'BS Computer Engineering, University of Rizal System, Antipolo (June 2027)'],
+    ['Looking for', 'OJT in web or software development'],
+    ['Can start', 'January 2027, 240 hours required'],
+    ['Days', 'Tuesday, Thursday, Friday (some Monday and Wednesday)'],
+  ] as [string, string][],
 };
+
+export const education = [
+  { when: 'Expected June 2027', title: 'BS in Computer Engineering', place: 'University of Rizal System, Antipolo Campus', note: 'Operating Systems, Computer Networks and Security, Web Application Development, Software Design' },
+  { when: '2021 – 2023', title: 'Senior High School, General Academic Strand', place: 'Our Lady of Fatima University, Antipolo', note: 'Graduated with High Honors' },
+];
 
 export const projects: Project[] = [
   {
     title: 'SwiftPOS',
     kind: 'Point-of-sale and inventory system',
+    role: 'My own project. I designed, built, tested and deployed it, working with an AI coding assistant that I directed and whose output I checked with tests.',
     summary:
       'A basic Swift inventory app that I grew into a full point-of-sale system for a small shop: register, receipts, reports, staff accounts and an end-of-day cash count.',
     highlights: [
@@ -64,6 +82,7 @@ export const projects: Project[] = [
   {
     title: 'The Twelve Olympians',
     kind: 'Single-page website',
+    role: 'Personal project: the content, design and code.',
     summary:
       'A responsive site about the twelve Greek gods, built without a framework and rendered from a single JavaScript data array.',
     highlights: [
@@ -79,6 +98,7 @@ export const projects: Project[] = [
   {
     title: 'Ascend and Zenith Real Estate',
     kind: 'Group project for a client',
+    role: 'Group member: I worked on frontend features, admin security and testing, and fixed reported bugs.',
     summary:
       'A public property listing site and a private admin dashboard. The frontend was built with AI-assisted tools (Figma Make).',
     highlights: [
@@ -91,6 +111,7 @@ export const projects: Project[] = [
   {
     title: 'SAGE',
     kind: 'Group thesis',
+    role: 'Group member: I built the frontend. The scheduling solver was built by our team leader.',
     summary:
       'Scheduling Automation for Generating Efficient Timetables: a web-based class scheduling system for the URS Antipolo Engineering Department.',
     highlights: [
@@ -103,9 +124,10 @@ export const projects: Project[] = [
 ];
 
 export const skills: SkillGroup[] = [
-  { name: 'Languages', items: ['Swift', 'JavaScript', 'TypeScript (this site)', 'SQL', 'HTML', 'CSS', 'Python'] },
-  { name: 'Frameworks and tools', items: ['Vapor', 'Leaf', 'XCTest', 'Git and GitHub', 'GitHub Actions', 'Docker', 'Render', 'GitHub Pages', 'Figma'] },
-  { name: 'Databases', items: ['MySQL', 'MSSQL', 'TiDB Cloud', 'SQL transactions'] },
-  { name: 'Concepts', items: ['Automated testing', 'Continuous integration', 'Row locking', 'Role-based access control', 'Password hashing', 'Parameterized queries', 'Session authentication'] },
-  { name: 'Systems and networking', items: ['Linux command line (Ubuntu)', 'Windows setup', 'Networking fundamentals', 'Cisco Packet Tracer (basic)'] },
+  { tab: 'software', name: 'Languages', items: ['Swift', 'JavaScript', 'TypeScript', 'SQL', 'HTML', 'CSS', 'Python'] },
+  { tab: 'software', name: 'Frameworks and tools', items: ['Vapor', 'Leaf', 'XCTest', 'Vite', 'Git and GitHub', 'GitHub Actions', 'Docker', 'Render', 'GitHub Pages', 'Figma'] },
+  { tab: 'software', name: 'Databases', items: ['MySQL', 'MSSQL', 'TiDB Cloud', 'SQL transactions'] },
+  { tab: 'software', name: 'Practices', items: ['Automated testing', 'Continuous integration', 'Row locking', 'Role-based access control', 'Password hashing', 'Parameterized queries', 'CSRF protection'] },
+  { tab: 'systems', name: 'Systems', items: ['Linux command line (Ubuntu)', 'Windows installation and setup', 'Basic laptop maintenance'] },
+  { tab: 'systems', name: 'Networking', items: ['Networking fundamentals', 'Cisco Packet Tracer (basic)'] },
 ];
