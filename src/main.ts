@@ -1,4 +1,5 @@
 import './style.css';
+import { idCard, particles, tilt, typing } from './effects';
 import { education, profile, projects, skills } from './data';
 import type { Project } from './data';
 
@@ -70,6 +71,7 @@ function openDetails(p: Project): void {
 
 function renderProject(p: Project, index: number): HTMLElement {
   const card = el('article', p.featured ? 'card card-featured reveal' : 'card reveal');
+  card.dataset.tilt = '';
   const body = el('div', 'card-body');
   body.append(el('p', 'eyebrow', `Project ${String(index + 1).padStart(2, '0')} · ${p.kind}`), el('h3', undefined, p.title), el('p', 'summary', p.summary), list('tags', p.tags));
 
@@ -139,7 +141,7 @@ function renderProfile(): void {
     glance?.append(li);
   }
   // Show the photo if public/images/profile.jpg exists, otherwise the initials.
-  const avatar = byId('avatar');
+  const avatar = byId('id-photo');
   if (!avatar) return;
   avatar.textContent = profile.initials;
   const img = new Image();
@@ -184,7 +186,7 @@ function setupTheme(): void {
   const root = document.documentElement;
   try {
     const saved = localStorage.getItem('theme');
-    if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+    root.dataset.theme = saved === 'light' ? 'light' : 'dark';
   } catch {
     /* storage can be blocked; the device setting is used then */
   }
@@ -279,5 +281,9 @@ setupTheme();
 setupDialog();
 setupContact();
 setupReveal();
+particles();
+idCard();
+typing();
+tilt();
 const year = byId('year');
 if (year) year.textContent = String(new Date().getFullYear());
