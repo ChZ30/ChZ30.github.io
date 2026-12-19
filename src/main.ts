@@ -1,5 +1,5 @@
 import './style.css';
-import { idCard, particles, tilt, typing } from './effects';
+import { particles, tilt, typing } from './effects';
 import { education, profile, projects, skills } from './data';
 import type { Project } from './data';
 
@@ -140,14 +140,6 @@ function renderProfile(): void {
     li.append(el('span', 'label', label), el('span', undefined, value));
     glance?.append(li);
   }
-  // Show the photo if public/images/profile.jpg exists, otherwise the initials.
-  const avatar = byId('id-photo');
-  if (!avatar) return;
-  avatar.textContent = profile.initials;
-  const img = new Image();
-  img.alt = '';
-  img.onload = () => avatar.replaceChildren(img);
-  img.src = profile.photo;
 }
 
 // ---------- Page behaviour ----------
@@ -165,6 +157,20 @@ function setupNav(): void {
       toggle?.setAttribute('aria-expanded', 'false');
     }),
   );
+  // On a phone the menu also closes with Escape or a tap anywhere outside the header.
+  const closeMenu = (): void => {
+    nav?.classList.remove('open');
+    toggle?.setAttribute('aria-expanded', 'false');
+  };
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav?.classList.contains('open')) {
+      closeMenu();
+      toggle?.focus();
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (nav?.classList.contains('open') && !(e.target as HTMLElement).closest('.site-header')) closeMenu();
+  });
   if (!('IntersectionObserver' in window)) return;
   const links = Array.from(nav?.querySelectorAll('a') ?? []);
   const seen = new IntersectionObserver(
@@ -282,7 +288,6 @@ setupDialog();
 setupContact();
 setupReveal();
 particles();
-idCard();
 typing();
 tilt();
 const year = byId('year');

@@ -1,7 +1,6 @@
-// The interactive parts: cursor-aware particles, the swinging ID card, typed headings and tilting cards.
+// The interactive parts: cursor-aware particles, typed headings and tilting cards.
 const byId = <T extends HTMLElement>(id: string): T | null => document.getElementById(id) as T | null;
 const calm = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const clamp = (n: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, n));
 
 // ---------- Particles that drift, and get pushed away by the cursor ----------
 export function particles(): void {
@@ -91,79 +90,6 @@ export function particles(): void {
     requestAnimationFrame(loop);
   };
   loop();
-}
-
-// ---------- The ID card: a pendulum you can grab, and a card you can flip ----------
-export function idCard(): void {
-  const rig = byId('id-rig');
-  const card = byId('id-card');
-  const hang = byId('hero-id');
-  if (!rig || !card || !hang) return;
-  const flip = (): void => {
-    const on = card.classList.toggle('flipped');
-    card.setAttribute('aria-pressed', String(on));
-  };
-  card.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      flip();
-    }
-  });
-  if (calm()) {
-    card.addEventListener('click', (e) => {
-      if (!(e.target as HTMLElement).closest('a')) flip();
-    });
-    return;
-  }
-
-  let angle = 0; // radians, 0 = hanging straight down
-  let spin = 0;
-  let dragging = false;
-  let moved = 0;
-  let lastTime = 0;
-  let before = performance.now();
-
-  card.addEventListener('pointerdown', (e) => {
-    if ((e.target as HTMLElement).closest('a')) return; // let the link work
-    dragging = true;
-    moved = 0;
-    spin = 0;
-    lastTime = e.timeStamp;
-    card.setPointerCapture(e.pointerId);
-    card.classList.add('grabbing');
-  });
-  card.addEventListener('pointermove', (e) => {
-    if (!dragging) return;
-    moved += Math.abs(e.movementX) + Math.abs(e.movementY);
-    const box = hang.getBoundingClientRect();
-    const next = clamp(Math.atan2(e.clientX - (box.left + box.width / 2), Math.max(e.clientY - box.top, 60)), -1.1, 1.1);
-    const dt = Math.max((e.timeStamp - lastTime) / 1000, 0.008);
-    spin = spin * 0.5 + ((next - angle) / dt) * 0.5;
-    angle = next;
-    lastTime = e.timeStamp;
-  });
-  const release = (): void => {
-    if (!dragging) return;
-    dragging = false;
-    card.classList.remove('grabbing');
-    spin = clamp(spin, -6, 6);
-    if (moved < 6) flip(); // a click, not a drag
-  };
-  card.addEventListener('pointerup', release);
-  card.addEventListener('pointercancel', release);
-
-  const tick = (now: number): void => {
-    const dt = Math.min((now - before) / 1000, 0.032);
-    before = now;
-    if (!dragging) {
-      const breeze = Math.sin(now / 1400) * 0.035; // a little sway even when left alone
-      spin += (-14 * Math.sin(angle - breeze) - 1.2 * spin) * dt; // gravity pulls it back, friction slows it
-      angle += spin * dt;
-    }
-    rig.style.transform = `rotate(${angle}rad)`;
-    requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
 }
 
 // ---------- Headings that type themselves when they scroll into view ----------
