@@ -246,14 +246,60 @@ function setupContact(): void {
     }
     window.setTimeout(() => (copy.textContent = 'Copy email'), 2000);
   });
-  // No server here, so the form opens the visitor's email app with everything filled in.
-  byId<HTMLFormElement>('contact-form')?.addEventListener('submit', (e) => {
+  // The form posts to Formspree, which emails the message to me. Until an address is set in data.ts
+  // it opens Gmail's compose page instead, because a mailto: link does nothing without a mail app.
+  const form = byId<HTMLFormElement>('contact-form');
+  if (!form) return;
+  const status = byId('form-status');
+  const note = byId('form-note');
+  const say = (text: string, kind: 'ok' | 'err' | ''): void => {
+    if (!status) return;
+    status.textContent = text;
+    status.className = kind ? `note wide form-status ${kind}` : 'note wide form-status';
+  };
+  if (note) {
+    note.textContent = profile.formEndpoint
+      ? 'Your message is sent straight to my inbox. Nothing is stored on this site.'
+      : `This opens Gmail in a new tab with your message filled in. You can also write to ${profile.email} from any email app.`;
+  }
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const data = new FormData(e.target as HTMLFormElement);
+    const data = new FormData(form);
+    if (data.get('_gotcha')) return; // a hidden field that only bots fill in
     const name = String(data.get('name') ?? '');
-    const subject = encodeURIComponent(`Message from ${name} (portfolio)`);
-    const body = encodeURIComponent(`${data.get('message') ?? ''}\n\n${name}\n${data.get('email') ?? ''}`);
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+    const email = String(data.get('email') ?? '');
+    const message = String(data.get('message') ?? '');
+    const subject = `Message from ${name} (portfolio)`;
+    if (!profile.formEndpoint) {
+      const text = encodeURIComponent(`${message}\n\n${name}\n${email}`);
+      const url = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}&su=${encodeURIComponent(subject)}&body=${text}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+      say('Gmail opened in a new tab. Press send there to finish.', 'ok');
+      return;
+    }
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (button) {
+      button.disabled = true;
+      button.textContent = 'Sending...';
+    }
+    say('', '');
+    try {
+      const res = await fetch(profile.formEndpoint, {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, message, _subject: subject }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      form.reset();
+      say('Thank you! Your message was sent.', 'ok');
+    } catch {
+      say(`Sorry, that did not send. Please email me at ${profile.email}.`, 'err');
+    } finally {
+      if (button) {
+        button.disabled = false;
+        button.textContent = 'Send message';
+      }
+    }
   });
 }
 
