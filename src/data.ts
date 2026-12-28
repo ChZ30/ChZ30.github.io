@@ -37,6 +37,9 @@ export const profile = {
   initials: 'CP',
   email: 'chesterperegrino@gmail.com',
   github: 'https://github.com/ChZ30',
+  // Contact form: paste your Formspree address here (it looks like https://formspree.io/f/abcdwxyz). See the README.
+  // While this is empty, the form opens Gmail in a new tab instead.
+  formEndpoint: '',
   resume: './Chester_Peregrino_Resume.pdf',
   photo: './images/profile.jpg', // optional: add public/images/profile.jpg to show your photo
   location: 'Antipolo City, Philippines',
