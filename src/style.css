@@ -65,6 +65,11 @@ main, .site-footer { position: relative; z-index: 1; width: min(1080px, 100% - 4
 .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 20px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-weight: 600; font-size: 15px; text-decoration: none; cursor: pointer; transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s; }
 .btn:hover { border-color: var(--g1); transform: translateY(-2px); box-shadow: 0 8px 20px oklch(0.7 0.15 230 / 0.2); }
 .btn-primary { background: var(--grad); border-color: transparent; color: var(--on-accent); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form-status:empty { display: none; }
+.form-status.ok { color: var(--accent); font-weight: 600; }
+.form-status.err { color: oklch(0.65 0.2 27); font-weight: 600; }
+.btn:disabled { opacity: 0.6; cursor: progress; }
 .btn-primary:hover { color: var(--on-accent); filter: brightness(1.08); }
 .hero .btn { padding: 13px 24px; font-size: 16px; }
 
